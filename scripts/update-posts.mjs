@@ -30,7 +30,13 @@ const tag = (xml, name) => {
 
 const stripHtml = (s) => s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
-const res = await fetch(FEED_URL, { headers: { 'user-agent': 'bkeeney.com-feed-updater' } });
+const res = await fetch(FEED_URL, {
+  headers: {
+    'user-agent':
+      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36',
+    accept: 'application/rss+xml, application/xml;q=0.9, */*;q=0.8',
+  },
+});
 if (!res.ok) {
   console.error(`Feed request failed: ${res.status} ${res.statusText}`);
   process.exit(1);
