@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "title": "Nova Team - A Bug Triage Story",
+    "url": "https://bkeeneybriefs.substack.com/p/nova-team-a-bug-triage-story",
+    "date": "2026-11-30",
+    "summary": "AI assisted coding is a reality for all developers now. I was thrown into the deep end on my last assignment as team lead for a fast bug triage team handling customer facing bugs. No training, and only one requirement..."
+  },
+  {
+    "title": "I Don’t Write Code Anymore",
+    "url": "https://bkeeneybriefs.substack.com/p/i-dont-write-code-anymore",
+    "date": "2026-11-23",
+    "summary": "I’ve talked with a lot of my colleagues about our AI usage, and we all bring up the same disturbing trend. We’re not writing code anymore. We’re orchestrating an agent that writes code. We still read a lot of code and..."
+  },
+  {
+    "title": "The Automation I’ve Always Wanted",
+    "url": "https://bkeeneybriefs.substack.com/p/the-automation-ive-always-wanted",
+    "date": "2026-11-16",
+    "summary": "For the last two years our team has been using AI-assisted coding in every aspect of software development. Two years ago the agent made a lot of mistakes. Nowadays it’s very good at a lot of things. Using AI assistanc..."
+  },
+  {
+    "title": "Xojo’s New Pricing",
+    "url": "https://bkeeneybriefs.substack.com/p/xojos-new-pricing",
+    "date": "2025-07-23",
+    "summary": "On July 21, 2025, Xojo announced a dramatic shift in its pricing model, sending shockwaves through its developer base. The new structure, outlined in their blog post , significantly raises costs across the board: • De..."
+  }
+]
