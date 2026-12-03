@@ -6,7 +6,7 @@ import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
-const FEED_URL = process.env.FEED_URL || 'https://bkeeneybriefs.substack.com/feed';
+const FEED_URL = process.env.FEED_URL || 'https://openrss.org/feed/bkeeneybriefs.substack.com/feed';
 const MAX_POSTS = 10;
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data', 'posts.json');
 
