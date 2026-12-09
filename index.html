@@ -34,21 +34,6 @@
         <p class="lede">Software engineer. Backend and cross-platform desktop, with AI-assisted development.</p>
         <p class="where">Louisburg, North Carolina</p>
 
-        <div class="rung" id="rung" role="group" aria-label="My skills drawn as a ladder logic rung. Each skill is a contact you can open or close.">
-          <span class="wire edge"></span>
-          <button class="contact" type="button" aria-pressed="true"><span class="sym"></span><span class="lab">20+ years</span></button>
-          <span class="wire"></span>
-          <button class="contact" type="button" aria-pressed="true"><span class="sym"></span><span class="lab">Go</span></button>
-          <span class="wire"></span>
-          <button class="contact" type="button" aria-pressed="true"><span class="sym"></span><span class="lab">PostgreSQL</span></button>
-          <span class="wire"></span>
-          <button class="contact" type="button" aria-pressed="true"><span class="sym"></span><span class="lab">Claude Code</span></button>
-          <span class="wire"></span>
-          <span class="coil"><span class="sym"></span><span class="lab" id="coilLab" aria-live="polite">Ships software</span></span>
-          <span class="wire edge"></span>
-        </div>
-        <p class="hint">I started in industrial controls, where this is how PLCs are programmed. Open a contact and the circuit drops.</p>
-
         <div class="actions">
           <a class="btn" href="/resume.pdf">Download my resume</a>
           <a class="btn alt" href="https://www.linkedin.com/in/bobkeeney">LinkedIn</a>
@@ -72,7 +57,6 @@
         <h2>Path</h2>
         <ol class="path">
           <li class="step">
-            <span class="line"></span>
             <div class="box">
               <h3>Industrial controls engineer</h3>
               <p class="when">1990s</p>
@@ -80,7 +64,6 @@
             </div>
           </li>
           <li class="step">
-            <span class="line"></span>
             <div class="box">
               <h3>BKeeney Software</h3>
               <p class="when">2000 to 2020</p>
@@ -88,7 +71,6 @@
             </div>
           </li>
           <li class="step now">
-            <span class="line"></span>
             <div class="box">
               <h3>Cellebrite</h3>
               <p class="when">2020 to 2026</p>
@@ -96,7 +78,6 @@
             </div>
           </li>
           <li class="step next">
-            <span class="line"></span>
             <div class="box">
               <h3>Next</h3>
               <p class="when">Now</p>
@@ -143,8 +124,7 @@
       <section class="sec" id="contact">
         <h2>Contact</h2>
         <div class="contactrow">
-          <span class="line"></span>
-          <a class="coilink" href="mailto:redacted@example.com">redacted@example.com</a>
+          <a class="btn" href="mailto:redacted@example.com">redacted@example.com</a>
         </div>
         <p>You can also find me on <a href="https://www.linkedin.com/in/bobkeeney">LinkedIn</a>.</p>
       </section>
@@ -190,38 +170,6 @@
           });
         })
         .catch(function () { /* the Substack link below the list still works */ });
-
-      /* The skills rung */
-      var rung = document.getElementById('rung');
-      if (!rung) return;
-      var parts = [].slice.call(rung.children);
-      var lab = document.getElementById('coilLab');
-
-      function update() {
-        var open = -1;
-        parts.forEach(function (p, i) {
-          if (open < 0 && p.classList.contains('contact') && p.getAttribute('aria-pressed') === 'false') open = i;
-        });
-        parts.forEach(function (p, i) { p.classList.toggle('dead', open >= 0 && i >= open); });
-        lab.textContent = open < 0 ? 'Ships software' : 'Open circuit';
-      }
-      parts.forEach(function (p) {
-        if (!p.classList.contains('contact')) return;
-        p.addEventListener('click', function () {
-          p.setAttribute('aria-pressed', p.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
-          update();
-        });
-      });
-
-      /* One moment of motion: the rung energizes from left to right on load */
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        rung.classList.add('pre');
-        parts.forEach(function (p, i) { setTimeout(function () { p.classList.add('lit'); }, 500 + i * 170); });
-        setTimeout(function () {
-          rung.classList.remove('pre');
-          parts.forEach(function (p) { p.classList.remove('lit'); });
-        }, 500 + parts.length * 170 + 100);
-      }
     })();
   </script>
 </body>
