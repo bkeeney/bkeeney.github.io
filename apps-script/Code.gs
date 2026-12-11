@@ -2,8 +2,10 @@
  * Contact form backend for bkeeney.com.
  * Deploy at script.google.com as a web app (Execute as: Me, Access: Anyone),
  * then put the /exec URL in the data-endpoint attribute of the form in index.html.
+ *
+ * Set the recipient under Project Settings > Script properties:
+ *   TO_EMAIL = the address that should receive messages
  */
-var TO = 'redacted@example.com';
 
 function doPost(e) {
   try {
@@ -20,8 +22,11 @@ function doPost(e) {
       return reply_({ ok: false, error: 'invalid' });
     }
 
+    var to = PropertiesService.getScriptProperties().getProperty('TO_EMAIL');
+    if (!to) return reply_({ ok: false, error: 'server' });
+
     MailApp.sendEmail({
-      to: TO,
+      to: to,
       replyTo: email,
       name: 'bkeeney.com contact form',
       subject: 'Website contact from ' + name.replace(/[\r\n]+/g, ' '),
