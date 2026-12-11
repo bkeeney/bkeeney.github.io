@@ -37,7 +37,7 @@
         <div class="actions">
           <a class="btn" href="/resume.pdf">Download my resume</a>
           <a class="btn alt" href="https://www.linkedin.com/in/bobkeeney">LinkedIn</a>
-          <a class="btn alt" href="mailto:redacted@example.com">Email me</a>
+          <a class="btn alt" href="#contact">Contact me</a>
         </div>
       </div>
 
@@ -116,9 +116,15 @@
 
       <section class="sec" id="contact">
         <h2>Contact</h2>
-        <div class="contactrow">
-          <a class="btn" href="mailto:redacted@example.com">redacted@example.com</a>
-        </div>
+        <form class="cform" id="contact-form" data-endpoint="https://script.google.com/macros/s/AKfycbwktfMGy_PmRVi4XMhBeKm5GVKvXI3WoAiKd_cVenhe3wLoLVHmv4tIUBM5j-6bxgk/exec">
+          <label>Name <input type="text" name="name" required maxlength="200" autocomplete="name"></label>
+          <label>Email <input type="email" name="email" required maxlength="200" autocomplete="email"></label>
+          <label>Message <textarea name="message" required maxlength="5000"></textarea></label>
+          <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn" type="submit">Send message</button>
+          <p class="formstatus" id="contact-status" role="status" aria-live="polite"></p>
+        </form>
+        <noscript><p>Turn on JavaScript to use the contact form, or reach me on LinkedIn below.</p></noscript>
         <p>You can also find me on <a href="https://www.linkedin.com/in/bobkeeney">LinkedIn</a>.</p>
       </section>
     </main>
@@ -129,6 +135,7 @@
     </footer>
   </div>
 
+  <script src="/assets/contact.js" defer></script>
   <script>
     (function () {
       var y = document.getElementById('year');

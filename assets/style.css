@@ -144,3 +144,19 @@ footer.site a:hover { color: var(--on); }
 .doc .updated { color: var(--muted); margin: 0 0 2rem; }
 .doc h2 { margin-top: 2.2rem; }
 
+
+/* Contact form */
+.cform { display: grid; gap: 1rem; max-width: 36rem; margin: 0 0 1.2rem; }
+.cform label { display: grid; gap: 0.3rem; font-weight: 600; font-size: 0.95rem; }
+.cform input, .cform textarea {
+  font: inherit; font-weight: 400; color: var(--ink); background: var(--paper);
+  border: 2px solid var(--rule); padding: 0.55rem 0.7rem; border-radius: 0;
+}
+.cform input:focus, .cform textarea:focus { border-color: var(--on); }
+.cform textarea { min-height: 9rem; resize: vertical; }
+.cform .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.cform button.btn { justify-self: start; cursor: pointer; font-family: inherit; }
+.cform button.btn:disabled { opacity: 0.6; cursor: wait; }
+.formstatus { margin: 0; min-height: 1.6em; color: var(--muted); }
+.formstatus.bad { color: #b3261e; }
+@media (prefers-color-scheme: dark) { .formstatus.bad { color: #f2b8b5; } }
